@@ -140,9 +140,10 @@ function Galaxy({ count, align, host }: GalaxyProps) {
       state.inside ? state.mouse.x * 1.5 : 0,
       state.inside ? -state.mouse.y * 1.5 : 0
     )
-    shader.uniforms.uPull.value.lerp(state.pull, 0.06)
-    shader.uniforms.uTime.value = state.time
-    shader.uniforms.uPixel.value = gl.getPixelRatio()
+    const { uPull, uTime, uPixel } = shader.uniforms
+    uPull?.value.lerp(state.pull, 0.06)
+    if (uTime) uTime.value = state.time
+    if (uPixel) uPixel.value = gl.getPixelRatio()
 
     if (points.current) points.current.position.x = offsetX
     camera.position.set(

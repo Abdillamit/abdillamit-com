@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server"
 
 import { ProjectsView } from "@/components/ui/ProjectsView"
 import { enterLocale, readLocale, type LocaleParams } from "@/i18n/params"
+import { hasCms } from "@/lib/cms"
 import { getProjects } from "@/lib/payload"
 import { toCard } from "@/lib/projects"
 
@@ -30,7 +31,10 @@ export default async function ProjectsPage({ params }: Props) {
               {String(projects.length).padStart(2, "0")}
             </sup>
           </h1>
-          <p className="max-w-[40rem] animate-rise text-soft [animation-delay:0.08s] md:text-lg">{t("intro")}</p>
+          <p className="max-w-[40rem] animate-rise text-soft [animation-delay:0.08s] md:text-lg">
+            {t("intro")}
+            {hasCms && ` ${t("cms")}`}
+          </p>
         </div>
       </header>
 

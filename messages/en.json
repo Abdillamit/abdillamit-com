@@ -72,7 +72,8 @@
   },
   "Projects": {
     "title": "Projects",
-    "intro": "Products I work on at Mancho Devs: fintech, logistics, pilgrimage and education. Everything on this page comes from Payload CMS.",
+    "intro": "Products I work on at Mancho Devs: fintech, logistics, pilgrimage and education.",
+    "cms": "Everything on this page comes from Payload CMS.",
     "view": "View",
     "cards": "Cards",
     "list": "List",
@@ -206,6 +207,7 @@
   "Contact": {
     "title": "Contact",
     "intro": "Write to me about frontend, full-stack work or mentoring. Use the form or reach me directly.",
+    "introDirect": "Write to me about frontend, full-stack work or mentoring. I answer by email and on Telegram.",
     "direct": "Directly",
     "rows": {
       "email": "Email",
