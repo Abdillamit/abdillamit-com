@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "vercel-build": "if [ -n \"$DATABASE_URI\" ]; then payload migrate; fi && next build",
+    "vercel-build": "if [ -n \"$DATABASE_URI\" ] && [ -n \"$PAYLOAD_SECRET\" ]; then payload migrate; fi && next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
