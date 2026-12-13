@@ -10,8 +10,8 @@ import { TerminalProvider } from "@/components/terminal/TerminalProvider"
 import { Footer } from "@/components/ui/Footer"
 import { Header } from "@/components/ui/Header"
 import { enterLocale, readLocale, type LocaleParams } from "@/i18n/params"
-import { routing } from "@/i18n/routing"
-import { siteUrl } from "@/lib/site"
+import { localeTags, routing } from "@/i18n/routing"
+import { owner, siteUrl } from "@/lib/site"
 
 import "../globals.css"
 
@@ -45,6 +45,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { default: t("title"), template: `%s — Abdillamit Mamytov` },
     description: t("description"),
     icons: { icon: "/favicon.svg" },
+    // How the link looks when shared on LinkedIn, Telegram and other sites
+    openGraph: {
+      type: "website",
+      siteName: owner.name,
+      title: t("title"),
+      description: t("description"),
+      url: `/${locale}`,
+      locale: localeTags[locale].replace("-", "_"),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("description"),
+    },
   }
 }
 
