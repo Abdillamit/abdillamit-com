@@ -1,7 +1,12 @@
 // Facts about the site and its owner that do not depend on the language.
 
+// NEXT_PUBLIC_SITE_URL wins; on Vercel without it the production address
+// of the project is used, so canonical links never point to a dead domain.
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://abdillamit.dev"
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://abdillamit.dev")
 ).replace(/\/$/, "")
 
 export const owner = {

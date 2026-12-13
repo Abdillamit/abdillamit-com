@@ -6,6 +6,7 @@ import { headers } from "next/headers"
 import { hasLocale } from "next-intl"
 
 import { routing } from "@/i18n/routing"
+import { hasCms } from "@/lib/cms"
 import { getCms } from "@/lib/payload"
 
 import { checkFields } from "./fields"
@@ -31,6 +32,9 @@ export async function sendMessage(_previous: ContactState, form: FormData): Prom
 
   // A hidden field: people never see it, bots fill it in. Pretend it worked.
   if (read("website")) return { status: "sent", name }
+
+  // The form is hidden without a database; a request sent anyway fails
+  if (!hasCms) return { status: "failed" }
 
   const errors = checkFields(name, email, message)
   if (errors.name || errors.email || errors.message) return { status: "invalid", errors }

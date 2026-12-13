@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server"
 
 import { ContactForm } from "@/components/ui/ContactForm"
 import { enterLocale, readLocale, type LocaleParams } from "@/i18n/params"
+import { hasCms } from "@/lib/cms"
 import { contacts } from "@/lib/site"
 
 type Props = { params: LocaleParams }
@@ -10,7 +11,7 @@ type Props = { params: LocaleParams }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await readLocale(params)
   const t = await getTranslations({ locale, namespace: "Contact" })
-  return { title: t("title"), description: t("intro") }
+  return { title: t("title"), description: t(hasCms ? "intro" : "introDirect") }
 }
 
 export default async function ContactPage({ params }: Props) {
@@ -28,7 +29,7 @@ export default async function ContactPage({ params }: Props) {
             {t("title")}
           </h1>
           <p className="max-w-[27.5rem] animate-rise text-[1.0625rem] text-soft [animation-delay:0.08s] md:text-[1.1875rem]">
-            {t("intro")}
+            {t(hasCms ? "intro" : "introDirect")}
           </p>
           <ul
             aria-label={t("direct")}
@@ -56,9 +57,11 @@ export default async function ContactPage({ params }: Props) {
           </ul>
         </div>
 
-        <div className="min-w-0 flex-[1_1_28.75rem] animate-rise rounded-[20px] border border-line-2 bg-bg-deep p-5 [animation-delay:0.12s] md:p-9">
-          <ContactForm locale={locale} />
-        </div>
+        {hasCms && (
+          <div className="min-w-0 flex-[1_1_28.75rem] animate-rise rounded-[20px] border border-line-2 bg-bg-deep p-5 [animation-delay:0.12s] md:p-9">
+            <ContactForm locale={locale} />
+          </div>
+        )}
       </div>
     </section>
   )

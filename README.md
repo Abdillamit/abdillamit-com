@@ -43,6 +43,18 @@ docker run -d --name abdillamit-db -p 5432:5432 \
 
 Without `S3_BUCKET` uploads are saved to the local `media/` folder.
 
+## Running without a database
+
+Without `DATABASE_URI` and `PAYLOAD_SECRET` the site still builds and runs:
+pages read the starting projects (`src/payload/seed-data.ts`) and posts
+(`content/blog`) straight from the repository, `/admin` redirects to the
+home page, the build skips `payload migrate`, and the contact page shows
+only direct contacts. Set both variables (and run `npm run seed` once) to
+switch to Payload: nothing else changes.
+
+On Vercel without `NEXT_PUBLIC_SITE_URL` canonical links use the
+project's production address (`VERCEL_PROJECT_PRODUCTION_URL`).
+
 ## Content (Payload CMS)
 
 | Collection | What it holds                                                                  |

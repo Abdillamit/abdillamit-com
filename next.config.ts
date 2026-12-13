@@ -15,12 +15,20 @@ const mediaHost = (() => {
   }
 })()
 
+const hasDatabase = Boolean(process.env.DATABASE_URI && process.env.PAYLOAD_SECRET)
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Without a database the posts are read from content/blog at run time
+  outputFileTracingIncludes: { "/**": ["./content/blog/**/*"] },
   // The old Gatsby site had a separate resume page; it is now part of About
   async redirects() {
     return [
+      // Without a database there is no admin panel (see src/lib/cms.ts)
+      ...(hasDatabase
+        ? []
+        : [{ source: "/admin/:path*", destination: "/", permanent: false }]),
       { source: "/resume", destination: "/en/about#resume", permanent: true },
       {
         source: "/:locale(ru|en|ky)/resume",
