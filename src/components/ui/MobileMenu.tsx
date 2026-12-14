@@ -36,10 +36,20 @@ export function MobileMenu({ items, contacts, labels }: Props) {
       setOpen(false)
       buttonRef.current?.focus()
     }
+    // The panel lives in <body>, so md:hidden on the button doesn't hide it.
+    // Close it when the screen grows to the desktop layout (a phone turned
+    // sideways), or it stays open over the page with scrolling locked.
+    const desktop = window.matchMedia("(min-width: 48rem)")
+    const onDesktop = () => {
+      if (desktop.matches) setOpen(false)
+    }
+    onDesktop()
     document.addEventListener("keydown", onKeyDown)
+    desktop.addEventListener("change", onDesktop)
     document.documentElement.style.overflow = "hidden"
     return () => {
       document.removeEventListener("keydown", onKeyDown)
+      desktop.removeEventListener("change", onDesktop)
       document.documentElement.style.overflow = ""
     }
   }, [open])
@@ -76,7 +86,7 @@ export function MobileMenu({ items, contacts, labels }: Props) {
         createPortal(
           <div
             id={panelId}
-            className="fixed inset-x-0 top-15 bottom-0 z-30 flex flex-col overflow-y-auto border-t border-line bg-bg"
+            className="fixed inset-x-0 top-15 bottom-0 z-30 flex flex-col overflow-y-auto border-t border-line bg-bg md:hidden"
           >
             <nav aria-label={labels.nav} className="flex-1 px-5 pt-6">
               <ul>
