@@ -21,6 +21,7 @@ export function ProjectTile({ project, meta, openLabel, priority }: Props) {
       >
         <ProjectCover
           title={project.title}
+          slug={project.slug}
           tone={project.tone}
           image={project.cover}
           sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
@@ -32,9 +33,7 @@ export function ProjectTile({ project, meta, openLabel, priority }: Props) {
             <span className="text-accent">{project.kind}</span>
             <span className="text-right text-muted">{meta}</span>
           </div>
-          {project.cover && (
-            <h3 className="font-mono text-xl font-medium tracking-tight">{project.title}</h3>
-          )}
+          <h3 className="font-mono text-xl font-medium tracking-tight">{project.title}</h3>
           <p className="text-[0.9375rem] text-soft md:text-base">{project.summary}</p>
           <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-1">
             <ul className="flex flex-wrap gap-1.5">
