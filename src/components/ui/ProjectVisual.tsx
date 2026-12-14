@@ -482,10 +482,10 @@ const pictures: Record<string, (props: { accent: string }) => ReactNode> = {
   "mancho-school": School,
 }
 
-export const hasProjectVisual = (slug: string) => slug in pictures
+export const hasProjectVisual = (slug: string) => Object.hasOwn(pictures, slug)
 
 export function ProjectVisual({ slug, tone, title }: { slug: string; tone: Tone; title: string }) {
-  const Picture = pictures[slug]
+  const Picture = hasProjectVisual(slug) ? pictures[slug] : undefined
   if (!Picture) return null
   return (
     <svg
