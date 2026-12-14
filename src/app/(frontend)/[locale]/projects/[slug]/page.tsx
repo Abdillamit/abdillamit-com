@@ -147,6 +147,7 @@ export default async function ProjectPage({ params }: Props) {
           <div data-reveal="">
             <ProjectCover
               title={project.title}
+              slug={project.slug}
               tone={project.tone ?? "amber"}
               image={cover}
               sizes="(min-width: 1200px) 1100px, 100vw"

@@ -89,6 +89,7 @@ function ProjectRows({ projects }: { projects: ProjectCard[] }) {
             >
               <ProjectCover
                 title={project.title}
+                slug={project.slug}
                 tone={project.tone}
                 image={project.cover}
                 sizes="320px"

@@ -2,8 +2,12 @@ import Image from "next/image"
 
 import { toneGradient, type CoverImage, type Tone } from "@/lib/projects"
 
+import { hasProjectVisual, ProjectVisual } from "./ProjectVisual"
+
 type Props = {
   title: string
+  // Picks the drawn picture of the project when there is no screenshot
+  slug?: string
   tone: Tone
   image: CoverImage | null
   sizes: string
@@ -13,10 +17,11 @@ type Props = {
   className?: string
 }
 
-// The picture of a project: a screenshot from the CMS, or a coloured
-// gradient with a dot grid while there is none.
+// The picture of a project: a screenshot from the CMS, or else a drawing
+// of the product on a coloured gradient, or the gradient and a dot grid
 export function ProjectCover({
   title,
+  slug,
   tone,
   image,
   sizes,
@@ -24,6 +29,7 @@ export function ProjectCover({
   priority = false,
   className = "",
 }: Props) {
+  const drawn = !image && slug !== undefined && hasProjectVisual(slug)
   return (
     <div className={`relative overflow-hidden ${className}`}>
       <div
@@ -40,8 +46,9 @@ export function ProjectCover({
             className="object-cover"
           />
         )}
+        {drawn && <ProjectVisual slug={slug} tone={tone} title={title} />}
       </div>
-      {!image && (
+      {!image && !drawn && (
         <>
           <div
             aria-hidden="true"
